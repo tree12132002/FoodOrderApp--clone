@@ -1,6 +1,7 @@
 import { Link, router } from 'expo-router'
 import { useState } from 'react'
 import { Alert, Text, View } from 'react-native'
+import { createUser } from '@/lib/appwrite'
 import CustomButton from '../components/CustomButton'
 import CustomInput from '../components/CustomInput'
 
@@ -9,7 +10,9 @@ const SignUp = () => {
   const [form, setForm] = useState({ name: '', email: '', password: '' })
 
   const submit = async () => {
-    if (!form.name || !form.email || !form.password)
+    const { name, email, password } = form
+
+    if (!name || !email || !password)
       return Alert.alert(
         'Error',
         'Please enter valid name, email address & password.'
@@ -18,7 +21,8 @@ const SignUp = () => {
     setIsSubmitting(true)
 
     try {
-      Alert.alert('Success', 'User signed up successfully.')
+      await createUser({ email, password, name })
+
       router.replace('/')
     } catch (error) {
       Alert.alert('Error', error.message)

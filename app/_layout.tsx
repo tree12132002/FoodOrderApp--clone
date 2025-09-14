@@ -23,7 +23,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     fetchAuthenticatedUser()
-  }, [fetchAuthenticatedUser])
+  }, [])
 
   if (!fontsLoaded || isLoading) return null
 

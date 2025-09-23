@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { getCategories, getMenu } from '../../lib/appwrite'
 import useAppwrite from '../../lib/useAppwrite'
 import CartButton from '../components/CartButton'
+import MenuCard from '../components/MenuCard'
 
 const Search = () => {
   const { category, query } = useLocalSearchParams()
@@ -14,8 +15,6 @@ const Search = () => {
     params: { category, query, limit: 6 },
   })
   const { data: categories } = useAppwrite({ fn: getCategories })
-
-  console.log(data)
 
   useEffect(() => {
     refetch({ category, query, limit: 6 })
@@ -35,7 +34,7 @@ const Search = () => {
                 !isFirstRightColItem ? 'mt-10' : 'mt-0'
               )}
             >
-              <Text>Menu Card</Text>
+              <MenuCard item={item} />
             </View>
           )
         }}

@@ -3,5 +3,16 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
-  }
+  },
+  "cSpell.words": [
+    "APPWRITE",
+    "Choco",
+    "Crotia",
+    "guac",
+    "masala",
+    "menucustomization",
+    "paneer",
+    "Pressable",
+    "Tikka"
+  ]
 }
